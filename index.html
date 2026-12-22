@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="مشروع علي السيد الزناتي عن برمجة الألعاب وتطويرها. بإشراف الدكتورة هاجر.">
+<title>GameForge | مشروع علي السيد الزناتي</title>
+<style>
+:root{--bg:#080d19;--panel:#111a2d;--panel2:#17233b;--text:#edf3ff;--muted:#a9b7d1;--accent:#7c5cff;--cyan:#20d9d2;--line:#263653;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at 15% 5%,#20204a 0,transparent 30%),radial-gradient(circle at 90% 30%,#073b4c 0,transparent 28%),var(--bg);color:var(--text);line-height:1.8}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.container{width:min(1150px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:#080d19df;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:1.45rem;font-weight:900;letter-spacing:.5px}.logo span{color:var(--cyan)}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{font-size:.9rem;color:var(--muted);transition:.2s}nav a:hover{color:var(--cyan)}
+.nav-actions{display:flex;gap:8px}.icon-btn,.menu-btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.menu-btn{display:none}
+.hero{padding:85px 0 70px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.eyebrow{display:inline-block;color:var(--cyan);border:1px solid #20d9d255;background:#20d9d211;padding:5px 13px;border-radius:30px;font-size:.85rem}
+h1{font-size:clamp(2.2rem,5vw,4.5rem);line-height:1.2;margin:20px 0}
+.gradient{background:linear-gradient(90deg,var(--cyan),#a18aff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:1.08rem;max-width:650px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;border:0;border-radius:13px;padding:12px 20px;font-weight:bold;background:linear-gradient(100deg,var(--accent),#4e8dff);color:white;box-shadow:0 10px 25px #604cff44}
+.btn.secondary{background:var(--panel2);border:1px solid var(--line);box-shadow:none}
+.hero-art{min-height:340px;display:grid;place-items:center;position:relative}
+.console{width:min(390px,100%);aspect-ratio:1.05;border:1px solid #ffffff22;border-radius:32px;background:linear-gradient(145deg,#1c2c4b,#10182b);box-shadow:var(--shadow);display:grid;place-items:center;position:relative;overflow:hidden}
+.console:before,.console:after{content:"";position:absolute;border:1px solid #7c5cff55;border-radius:50%;width:280px;height:280px}
+.console:after{width:360px;height:360px;border-color:#20d9d233}
+.gamepad{font-size:8rem;filter:drop-shadow(0 15px 25px #0008);z-index:1}
+.float{position:absolute;background:#202d49;border:1px solid #ffffff22;border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);font-size:.9rem}
+.f1{top:20px;right:0}.f2{bottom:25px;left:0}.f3{bottom:15px;right:15px;color:var(--cyan)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:10px auto 70px}
+.stat,.card,.engine,.step,.quiz,.cta{background:linear-gradient(145deg,var(--panel),#0e1627);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.stat strong{display:block;font-size:1.8rem;color:var(--cyan)}.stat span{color:var(--muted);font-size:.9rem}
+section{padding:45px 0;scroll-margin-top:90px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}
+.section-head h2{font-size:clamp(1.7rem,3vw,2.5rem);margin:0}.section-head p{color:var(--muted);margin:5px 0 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{transition:.25s}.card:hover,.engine:hover{transform:translateY(-5px);border-color:#7c5cff99}
+.card .emoji{font-size:2rem}.card h3{margin:10px 0 5px}.card p{color:var(--muted);margin:0 0 14px}
+.tag{display:inline-block;background:#7c5cff22;color:#c7bbff;border:1px solid #7c5cff44;border-radius:20px;padding:3px 10px;font-size:.78rem}
+.engines{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.engine{transition:.25s}.engine h3{margin:5px 0}.engine p{color:var(--muted)}.engine .mark{font-size:2.2rem}
+.engine a,.text-link{color:var(--cyan);font-weight:bold}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step .num{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#7c5cff33;color:#c7bbff;font-weight:bold}
+.step p{color:var(--muted);font-size:.92rem}
+.codebox{background:#070b13;border:1px solid #263653;border-radius:18px;overflow:hidden;direction:ltr;text-align:left}
+.code-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#121d31;color:var(--muted);direction:rtl}
+pre{margin:0;padding:20px;overflow:auto;color:#c9e6ff;font:14px/1.8 Consolas,monospace}
+.copy{background:#263653;color:white;border:0;padding:7px 12px;border-radius:8px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filter{background:var(--panel2);color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:7px 15px}
+.filter.active{background:#7c5cff33;color:white;border-color:var(--accent)}
+.project-card[hidden]{display:none}
+.quiz{max-width:760px}.quiz h3{margin-top:0}.answers{display:grid;gap:10px}
+.answer{padding:11px 14px;text-align:right;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.answer:hover{border-color:var(--cyan)}#quiz-result{margin-top:14px;color:var(--cyan);font-weight:bold}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(110deg,#21194a,#102d3d);margin:35px 0 70px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);text-align:center}
+footer a{color:var(--cyan)}
+.light{--bg:#eef2fb;--panel:#fff;--panel2:#e4eaf6;--text:#18233a;--muted:#56647e;--line:#d2dced;--shadow:0 12px 30px #23385b16;background:radial-gradient(circle at 15% 5%,#d9d4ff 0,transparent 30%),radial-gradient(circle at 90% 30%,#c9f4f1 0,transparent 28%),var(--bg)}
+.light header{background:#eef2fbdf}.light .console{background:linear-gradient(145deg,#dce6fa,#f7f9ff)}.light .float{background:#fff}.light .codebox{background:#101827}.light .answer{color:var(--text)}
+
+/* إضافات المشروع: النوافذ، مختبر البرمجة، معرض الألعاب */
+.modal{position:fixed;inset:0;background:#020611c9;z-index:60;display:none;place-items:center;padding:18px}
+.modal.show{display:grid}
+.modal-box{width:min(680px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow);position:relative}
+.modal-close{position:absolute;left:15px;top:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:5px 11px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-field{display:grid;gap:6px;margin:10px 0}
+.form-field.full{grid-column:1/-1}
+.form-field input,.form-field select,.form-field textarea,.editor textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:11px;padding:11px;font:inherit}
+.form-field textarea{min-height:95px;resize:vertical}
+.form-note{color:var(--muted);font-size:.86rem}
+.game-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.game-tile{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--panel);transition:.2s}
+.game-tile:hover{transform:translateY(-4px)}
+.game-tile img{width:100%;height:155px;object-fit:cover;display:block}
+.game-tile div{padding:14px}.game-tile p{color:var(--muted);font-size:.9rem;margin:4px 0}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.editor{background:#080d19;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.editor-head{padding:10px 13px;background:#17233b;color:#dce7ff;display:flex;justify-content:space-between;align-items:center}
+.editor textarea{height:300px;resize:vertical;border:0;border-radius:0;background:#080d19;color:#bcebdc;direction:ltr;text-align:left;font:13px/1.7 Consolas,monospace;tab-size:2}
+.preview-frame{width:100%;height:365px;background:white;border:0;border-radius:12px}
+.preview-wrap{background:#fff;border-radius:14px;padding:8px}
+.project-credit{margin-top:18px;padding:20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(110deg,#21194a,#102d3d);text-align:center}
+.project-credit strong{color:var(--cyan)}
+.form-success{display:none;color:var(--cyan);font-weight:bold;margin-top:12px}
+
+/* قسم جوائز لعبة العام */
+.goty-hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:26px;padding:34px;margin:20px 0 26px;background:linear-gradient(90deg,#080d19ed,#10182bd9),url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1600') center/cover;box-shadow:var(--shadow)}
+.goty-hero h3{font-size:clamp(1.5rem,3vw,2.2rem);margin:5px 0}.goty-hero p{color:#c7d2e8;max-width:760px}
+.goty-tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.goty-tools input,.goty-tools select{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:10px 13px;border-radius:12px;font:inherit;min-width:190px}
+.goty-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.goty-card{overflow:hidden;padding:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);transition:.22s}
+.goty-card:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.goty-card[hidden]{display:none}
+.goty-image{height:145px;position:relative;background-size:cover;background-position:center}
+.goty-year{position:absolute;top:12px;right:12px;background:#080d19df;color:#fff;border:1px solid #ffffff44;border-radius:20px;padding:4px 12px;font-weight:bold}
+.goty-body{padding:16px}.goty-body h3{margin:4px 0}.goty-body p{color:var(--muted);font-size:.9rem;margin:7px 0}
+.goty-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.goty-meta span{font-size:.76rem;border:1px solid var(--line);background:var(--panel2);padding:3px 9px;border-radius:20px;color:var(--muted)}
+.goty-note{padding:15px 18px;border-right:3px solid var(--cyan);background:var(--panel);border-radius:12px;color:var(--muted);margin-top:20px}
+.goty-empty{display:none;color:var(--muted);padding:20px;text-align:center}
+@media(max-width:850px){.goty-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.goty-grid{grid-template-columns:1fr}.goty-hero{padding:22px}}
+
+@media(max-width:750px){.game-gallery{grid-template-columns:1fr 1fr}.lab{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}}
+@media(max-width:480px){.game-gallery{grid-template-columns:1fr}.game-tile img{height:190px}}
+
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:55px}.hero-art{min-height:280px}.stats{grid-template-columns:repeat(2,1fr)}.grid3,.engines{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.nav{flex-wrap:wrap;padding:13px 0}.menu-btn{display:block}nav{display:none;width:100%;flex-direction:column;padding:10px 0}nav.open{display:flex}.nav-actions{margin-right:auto}.grid3,.engines{grid-template-columns:1fr}.section-head{display:block}.cta{display:block}.cta .btn{margin-top:12px}.hero{padding-top:40px}}
+
+/* تحدي المعلومات واللعبة المصغّرة */
+.quiz-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.quiz-tools select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit}
+.quiz-panel{max-width:850px;background:linear-gradient(145deg,var(--panel),#0e1627);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.quiz-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.quiz-progress{height:8px;background:var(--panel2);border-radius:20px;overflow:hidden;margin:14px 0 20px}
+.quiz-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--cyan));transition:width .25s}
+.quiz-question{font-size:1.25rem;margin:12px 0 18px}
+.quiz-feedback{min-height:32px;margin-top:12px;font-weight:bold;color:var(--cyan)}
+.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.quiz-actions button:disabled{opacity:.45;cursor:not-allowed}
+.mini-wrap{max-width:850px;background:linear-gradient(145deg,var(--panel),#0e1627);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.arcade{height:300px;position:relative;overflow:hidden;border:1px solid #52658a;border-radius:18px;background:radial-gradient(circle at 50% 40%,#263d68,#0a1020 72%);margin-top:16px;touch-action:manipulation}
+.arcade:before{content:'✦　 ·　 ✧　　 ·　　 ✦　　 ·　 ✧';position:absolute;inset:12px;color:#a9c9ff66;letter-spacing:14px;pointer-events:none}
+.target{position:absolute;width:54px;height:54px;border:0;border-radius:50%;background:linear-gradient(145deg,#fff17a,#ff9d36);box-shadow:0 0 24px #ffbd4c99;color:#18233a;font-size:1.5rem;display:none;place-items:center;z-index:2}
+.arcade-message{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#dce8ff;pointer-events:none}
+.arcade-message strong{display:block;font-size:1.35rem}
+.arcade-stats{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);margin-top:12px}
+.arcade-stats b{color:var(--cyan)}
+@media(max-width:620px){.quiz-panel,.mini-wrap{padding:16px}.arcade{height:260px}}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="container nav">
+  <a class="logo" href="#home">GAME<span>FORGE</span> 🎮</a>
+  <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة">☰</button>
+  <nav id="mainNav">
+   <a href="#home">الرئيسية</a><a href="#about">عن برمجة الألعاب</a><a href="#engines">محركات الألعاب</a><a href="#roadmap">خطة التعلم</a><a href="#projects">مشاريع</a><a href="#goty">ألعاب العام</a><a href="#game-gallery">ألعاب مشهورة</a><a href="#code-lab">مختبر البرمجة</a><a href="#quiz">تحدي المعلومات</a><a href="#mini-game">اللعبة المصغّرة</a>
+  </nav>
+  <div class="nav-actions"><button class="icon-btn" id="openProjectForm">نموذج المشروع</button><button class="icon-btn" id="themeBtn" aria-label="تغيير المظهر">☀️</button></div>
+ </div>
+</header>
+<main>
+<section class="container hero" id="home">
+ <div>
+  <span class="eyebrow">اكتشف • تعلّم • ابتكر</span>
+  <h1>حوّل شغفك بالألعاب إلى <span class="gradient">مهارة تصنع المستقبل</span></h1>
+  <p>مرحباً بك في GameForge، دليلك العربي إلى عالم تطوير الألعاب الرقمية. تعرّف على البرمجة، ومحركات الألعاب، والتصميم، والصوت، ومراحل تحويل الفكرة إلى تجربة تفاعلية.</p>
+  <div class="actions"><a class="btn" href="#roadmap">ابدأ رحلة التعلّم ←</a><a class="btn secondary" href="#engines">استكشف المحركات</a><button class="btn secondary" id="openIdeaForm">اقترح فكرة لعبة ✨</button></div>
+ </div>
+ <div class="hero-art"><div class="console"><div class="gamepad">🎮</div><div class="float f1">⚡ ابتكر فكرتك</div><div class="float f2">💻 اكتب الكود</div><div class="float f3">🚀 أطلق لعبتك</div></div></div>
+</section>
+<div class="container stats">
+ <div class="stat"><strong>01</strong><span>الفكرة والتخطيط</span></div><div class="stat"><strong>02</strong><span>البرمجة والتطوير</span></div><div class="stat"><strong>03</strong><span>التجربة والاختبار</span></div><div class="stat"><strong>04</strong><span>النشر والتحسين</span></div>
+</div>
+<section class="container" id="about">
+ <div class="section-head"><div><h2>ما هي برمجة الألعاب؟</h2><p>المكوّنات التي تجعل اللعبة تنبض بالحياة.</p></div></div>
+ <div class="grid3">
+  <article class="card"><div class="emoji">🧠</div><h3>منطق اللعبة</h3><p>كتابة القواعد التي تحدد حركة الشخصيات، ونظام النقاط، والفوز والخسارة، والتفاعل مع اللاعب.</p><span class="tag">Game Logic</span></article>
+  <article class="card"><div class="emoji">🎨</div><h3>التصميم والرسوم</h3><p>إنشاء الشخصيات والعوالم والقوائم والواجهات، واختيار الألوان والمؤثرات البصرية المناسبة.</p><span class="tag">Game Art</span></article>
+  <article class="card"><div class="emoji">🔊</div><h3>الصوت والموسيقى</h3><p>إضافة المؤثرات الصوتية والموسيقى والحوار لتعزيز الإحساس بالأحداث داخل اللعبة.</p><span class="tag">Game Audio</span></article>
+  <article class="card"><div class="emoji">🕹️</div><h3>التحكم والتفاعل</h3><p>ربط لوحة المفاتيح أو وحدة التحكم أو شاشة اللمس بحركات اللاعب واستجاباته.</p><span class="tag">Input</span></article>
+  <article class="card"><div class="emoji">🌐</div><h3>اللعب الجماعي</h3><p>تصميم أنظمة تسمح للاعبين بالتواصل والتنافس أو التعاون عبر الشبكة.</p><span class="tag">Multiplayer</span></article>
+  <article class="card"><div class="emoji">🧪</div><h3>الاختبار والتحسين</h3><p>اكتشاف الأخطاء وقياس الأداء وتحسين تجربة اللعب قبل إصدار النسخة النهائية.</p><span class="tag">Testing</span></article>
+ </div>
+</section>
+<section class="container" id="engines">
+ <div class="section-head"><div><h2>أشهر محركات تطوير الألعاب</h2><p>المحرك هو البيئة التي تساعدك على بناء اللعبة وتشغيلها.</p></div></div>
+ <div class="engines">
+  <article class="engine"><div class="mark">🟦</div><h3>Unity</h3><p>محرك متعدد الاستخدامات مناسب لألعاب ثنائية وثلاثية الأبعاد، ويستخدم لغة C# في كثير من المشاريع.</p><a href="https://unity.com/" target="_blank" rel="noopener">الموقع الرسمي ↗</a></article>
+  <article class="engine"><div class="mark">🌀</div><h3>Unreal Engine</h3><p>محرك قوي للرسوم ثلاثية الأبعاد والمشاهد الواقعية، ويتيح البرمجة المرئية و++C.</p><a href="https://www.unrealengine.com/" target="_blank" rel="noopener">الموقع الرسمي ↗</a></article>
+  <article class="engine"><div class="mark">🔷</div><h3>Godot</h3><p>محرك مفتوح المصدر وخفيف، مناسب للتعلّم وبناء ألعاب ثنائية وثلاثية الأبعاد.</p><a href="https://godotengine.org/" target="_blank" rel="noopener">الموقع الرسمي ↗</a></article>
+ </div>
+</section>
+<section class="container" id="roadmap">
+ <div class="section-head"><div><h2>خارطة طريق مطوّر الألعاب</h2><p>اتبع هذه المراحل بالتدرّج، وطبّق ما تتعلمه بمشروع صغير.</p></div></div>
+ <div class="steps">
+  <article class="step"><div class="num">1</div><h3>تعلّم الأساسيات</h3><p>ابدأ بمفاهيم البرمجة والمتغيرات والشروط والحلقات والدوال.</p></article>
+  <article class="step"><div class="num">2</div><h3>اختر محركاً</h3><p>جرّب محركاً واحداً في البداية وتعرّف على واجهته وأدواته.</p></article>
+  <article class="step"><div class="num">3</div><h3>أنشئ نموذجاً</h3><p>اصنع لعبة بسيطة مثل جمع العناصر أو تجاوز العقبات.</p></article>
+  <article class="step"><div class="num">4</div><h3>اختبر وشارك</h3><p>اطلب من الآخرين تجربة لعبتك، ثم أصلح الأخطاء وطوّرها.</p></article>
+ </div>
+</section>
+<section class="container" id="code">
+ <div class="section-head"><div><h2>مثال برمجي بسيط</h2><p>هذا مثال JavaScript يغيّر نتيجة اللعبة عند الضغط على الزر.</p></div></div>
+ <div class="codebox"><div class="code-top"><span>مثال: عدّاد النقاط</span><button class="copy" id="copyBtn">نسخ الكود</button></div>
+<pre id="codeText"><code>let score = 0;
+
+function collectCoin() {
+  score = score + 10;
+  console.log("Your score:", score);
+}
+
+collectCoin(); // تصبح النتيجة 10</code></pre></div>
+</section>
+<section class="container" id="projects">
+ <div class="section-head"><div><h2>أفكار مشاريع للتطبيق</h2><p>ابدأ بمشروع صغير ثم أضف إليه ميزات جديدة.</p></div></div>
+ <div class="filters"><button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="easy">مبتدئ</button><button class="filter" data-filter="medium">متوسط</button><button class="filter" data-filter="advanced">متقدم</button></div>
+ <div class="grid3" id="projectGrid">
+  <article class="card project-card" data-level="easy"><div class="emoji">🪙</div><h3>اجمع العملات</h3><p>حرّك شخصية لجمع العملات وتسجيل النقاط مع مؤقّت بسيط.</p><span class="tag">مبتدئ</span></article>
+  <article class="card project-card" data-level="easy"><div class="emoji">🧩</div><h3>لعبة الذاكرة</h3><p>اقلب البطاقات وابحث عن الأزواج المتطابقة بأقل عدد من المحاولات.</p><span class="tag">مبتدئ</span></article>
+  <article class="card project-card" data-level="medium"><div class="emoji">🏃</div><h3>عدّاء لا نهائي</h3><p>تجنّب العقبات واجمع المكافآت مع زيادة السرعة تدريجياً.</p><span class="tag">متوسط</span></article>
+  <article class="card project-card" data-level="medium"><div class="emoji">🚀</div><h3>مغامرة فضائية</h3><p>قد مركبة فضائية وتجاوز الحواجز مع نظام طاقة ومراحل.</p><span class="tag">متوسط</span></article>
+  <article class="card project-card" data-level="advanced"><div class="emoji">🌍</div><h3>عالم ثلاثي الأبعاد</h3><p>أنشئ بيئة قابلة للاستكشاف مع إضاءة وشخصيات ومهام.</p><span class="tag">متقدم</span></article>
+  <article class="card project-card" data-level="advanced"><div class="emoji">🤝</div><h3>لعبة تعاونية</h3><p>صمّم تجربة يتعاون فيها أكثر من لاعب لتحقيق هدف مشترك.</p><span class="tag">متقدم</span></article>
+ </div>
+</section>
+
+
+<section class="container" id="goty">
+ <div class="section-head"><div><h2>🏆 ألعاب العام — سجل الفائزين</h2><p>تعرف على الألعاب التي حصدت جائزة لعبة العام في The Game Awards من 2014 إلى 2026.</p></div></div>
+ <div class="goty-hero">
+  <span class="eyebrow">THE GAME AWARDS • GAME OF THE YEAR</span>
+  <h3>كل عام… لعبة تترك بصمتها في تاريخ الألعاب</h3>
+  <p>جائزة لعبة العام (GOTY) هي الجائزة الأبرز في الحفل، وتُمنح للعبة التي تقدم تجربة متميزة في مختلف الجوانب الإبداعية والتقنية. استكشف الفائزين حسب السنة واقرأ نبذة مختصرة عن كل لعبة.</p>
+  <a class="btn" href="https://thegameawards.com/winners/game-of-the-year" target="_blank" rel="noopener">المصدر الرسمي للفائزين ↗</a>
+ </div>
+ <div class="goty-tools">
+  <input id="gotySearch" type="search" placeholder="ابحث باسم اللعبة أو المطوّر..." aria-label="البحث في ألعاب العام">
+  <select id="gotyYear" aria-label="تصفية حسب السنة"><option value="all">كل السنوات (2014–2026)</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option></select>
+ </div>
+ <div class="goty-grid" id="gotyGrid">
+  <article class="goty-card" data-year="2026" data-search="grand theft auto vi gta 6 rockstar games"><div class="goty-image" style="background-image:url('https://images.unsplash.com/photo-1511512578047-dfb367046420?w=900')"><span class="goty-year">2026</span></div><div class="goty-body"><span class="tag">الفائز الأحدث</span><h3>Grand Theft Auto VI</h3><p>لعبة عالم مفتوح من Rockstar Games، فازت بجائزة لعبة العام في The Game Awards 2026.</p><div class="goty-meta"><span>Rockstar Games</span><span>عالم مفتوح</span></div></div></article>
+  <article class="goty-card" data-year="2025" data-search="clair obscur expedition 33 sandfall interactive"><div class="goty-image" style="background-image:url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900')"><span class="goty-year">2025</span></div><div class="goty-body"><h3>Clair Obscur: Expedition 33</h3><p>لعبة تقمص أدوار بطابع فني مميز ونظام قتال يعتمد على الأدوار.</p><div class="goty-meta"><span>Sandfall Interactive</span><span>تقمص أدوار</span></div></div></article>
+  <article class="goty-card" data-year="2024" data-search="astro bot team asobi"><div class="goty-image" style="background-image:url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=900')"><span class="goty-year">2024</span></div><div class="goty-body"><h3>Astro Bot</h3><p>مغامرة منصات مليئة بالأفكار المرحة والمراحل الإبداعية.</p><div class="goty-meta"><span>Team Asobi</span><span>منصات ومغامرات</span></div></div></article>
+  <article class="goty-card" data-year="2023" data-search="baldurs gate 3 larian studios"><div class="goty-image" style="background-image:url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900')"><span class="goty-year">2023</span></div><div class="goty-body"><h3>Baldur’s Gate 3</h3><p>لعبة تقمص أدوار غنية بالاختيارات والشخصيات والقصص المتفرعة.</p><div class="goty-meta"><span>Larian Studios</span><span>RPG</span></div></div></article>
+  <article class="goty-card" data-year="2022" data-search="elden ring fromsoftware"><div class="goty-image" style="background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900')"><span class="goty-year">2022</span></div><div class="goty-body"><h3>Elden Ring</h3><p>مغامرة خيالية واسعة تشتهر بالاستكشاف وتصميم العالم.</p><div class="goty-meta"><span>FromSoftware</span><span>أكشن وتقمص أدوار</span></div></div></article>
+  <article class="goty-card" data-year="2021" data-search="it takes two hazelight studios"><div class="goty-image" style="background-image:url('https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=900')"><span class="goty-year">2021</span></div><div class="goty-body"><h3>It Takes Two</h3><p>لعبة تعاونية صُممت لتُلعَب مع شخص آخر، وتعتمد على التعاون لحل التحديات.</p><div class="goty-meta"><span>Hazelight Studios</span><span>تعاونية</span></div></div></article>
+  <article class="goty-card" data-year="2020" data-search="the last of us part ii naughty dog"><div class="goty-image" style="background-image:url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=900')"><span class="goty-year">2020</span></div><div class="goty-body"><h3>The Last of Us Part II</h3><p>تجربة قصصية تركز على السرد والشخصيات والإخراج السينمائي.</p><div class="goty-meta"><span>Naughty Dog</span><span>مغامرات قصصية</span></div></div></article>
+  <article class="goty-card" data-year="2019" data-search="sekiro shadows die twice fromsoftware"><div class="goty-image" style="background-image:url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900')"><span class="goty-year">2019</span></div><div class="goty-body"><h3>Sekiro: Shadows Die Twice</h3><p>لعبة أكشن ومغامرة تتميز بنظام قتال يعتمد على التوقيت والدقة.</p><div class="goty-meta"><span>FromSoftware</span><span>أكشن</span></div></div></article>
+  <article class="goty-card" data-year="2018" data-search="god of war santa monica studio"><div class="goty-image" style="background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900')"><span class="goty-year">2018</span></div><div class="goty-body"><h3>God of War</h3><p>مغامرة تجمع بين القتال والاستكشاف وقصة الأب وابنه.</p><div class="goty-meta"><span>Santa Monica Studio</span><span>أكشن ومغامرات</span></div></div></article>
+  <article class="goty-card" data-year="2017" data-search="the legend of zelda breath of the wild nintendo"><div class="goty-image" style="background-image:url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900')"><span class="goty-year">2017</span></div><div class="goty-body"><h3>The Legend of Zelda: Breath of the Wild</h3><p>عالم مفتوح يشجع على الاستكشاف والتجربة وحل الألغاز بطرق متنوعة.</p><div class="goty-meta"><span>Nintendo</span><span>مغامرات</span></div></div></article>
+  <article class="goty-card" data-year="2016" data-search="overwatch blizzard entertainment"><div class="goty-image" style="background-image:url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900')"><span class="goty-year">2016</span></div><div class="goty-body"><h3>Overwatch</h3><p>لعبة جماعية تعتمد على العمل ضمن فريق واختيار شخصيات ذات قدرات مختلفة.</p><div class="goty-meta"><span>Blizzard Entertainment</span><span>تصويب جماعي</span></div></div></article>
+  <article class="goty-card" data-year="2015" data-search="the witcher 3 wild hunt cd projekt red"><div class="goty-image" style="background-image:url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900')"><span class="goty-year">2015</span></div><div class="goty-body"><h3>The Witcher 3: Wild Hunt</h3><p>لعبة تقمص أدوار بعالم غني بالمهام والشخصيات والقرارات المؤثرة.</p><div class="goty-meta"><span>CD Projekt Red</span><span>عالم مفتوح</span></div></div></article>
+  <article class="goty-card" data-year="2014" data-search="dragon age inquisition bioware"><div class="goty-image" style="background-image:url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900')"><span class="goty-year">2014</span></div><div class="goty-body"><h3>Dragon Age: Inquisition</h3><p>لعبة تقمص أدوار خيالية تتمحور حول قيادة فريق واتخاذ قرارات في عالم واسع.</p><div class="goty-meta"><span>BioWare</span><span>تقمص أدوار</span></div></div></article>
+ </div>
+ <div class="goty-empty" id="gotyEmpty">لا توجد نتائج مطابقة لبحثك.</div>
+ <div class="goty-note"><strong>ملاحظة توثيقية:</strong> المقصود هنا جائزة Game of the Year في حفل The Game Awards تحديداً، وليس كل الجوائز أو اختيارات مواقع الألعاب الأخرى. الصور المستخدمة صور خلفية توضيحية وليست أغلفة رسمية للألعاب.</div>
+</section>
+
+<section class="container" id="game-gallery">
+ <div class="section-head"><div><h2>ألعاب عالمية ألهمت المطوّرين</h2><p>أمثلة معروفة على تنوّع أفكار الألعاب وأساليب تصميمها.</p></div></div>
+ <div class="game-gallery">
+  <article class="game-tile"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900" alt="أجواء ألعاب إلكترونية وبطولات"><div><h3>Minecraft</h3><p>عالم مفتوح وإبداع وبناء؛ مثال على قوة حرية اللاعب.</p><span class="tag">عالم مفتوح</span></div></article>
+  <article class="game-tile"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=900" alt="وحدة تحكم ألعاب وإضاءة ملونة"><div><h3>Fortnite</h3><p>تجربة تنافسية وأحداث متجددة وتفاعل اجتماعي.</p><span class="tag">تنافس ومجتمع</span></div></article>
+  <article class="game-tile"><img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=900" alt="شخص يلعب أمام شاشة"><div><h3>Roblox</h3><p>منصة تجارب يصنع فيها المستخدمون عوالم وألعاباً متنوعة.</p><span class="tag">محتوى من المستخدمين</span></div></article>
+ </div>
+ <p class="form-note">الصور هنا توضيحية لأجواء الألعاب وليست أغلفة رسمية. أسماء الألعاب والعلامات التجارية تعود لأصحابها.</p>
+</section>
+<section class="container" id="code-lab">
+ <div class="section-head"><div><h2>مختبر البرمجة: اكتب كود لعبتك هنا</h2><p>غيّر الكود في المربع ثم اضغط تشغيل لترى النتيجة في نافذة المعاينة.</p></div></div>
+ <div class="lab">
+  <div class="editor"><div class="editor-head"><strong>ملف HTML + CSS + JavaScript</strong><span>Code Editor</span></div>
+   <textarea id="gameCode" spellcheck="false" aria-label="محرر كود اللعبة"><!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<style>
+ body{font-family:Arial;text-align:center;background:#101a30;color:white;padding:25px}
+ button{padding:12px 20px;border:0;border-radius:10px;background:#765cff;color:white;cursor:pointer}
+ #score{font-size:30px;color:#20d9d2}
+</style>
+</head>
+<body>
+ <h2>لعبة جمع النقاط ⭐</h2>
+ <p>اضغط الزر واجمع النقاط!</p>
+ <div id="score">0</div>
+ <button onclick="addPoint()">اجمع نقطة</button>
+ <script>
+  let score=0;
+  function addPoint(){
+    score++;
+    document.getElementById('score').textContent=score;
+  }
+ <\/script>
+
+<div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-box">
+  <button class="modal-close" data-close aria-label="إغلاق">✕</button>
+  <h2 id="modalTitle">نموذج مشروع لعبة جديدة</h2>
+  <p class="form-note">املأ البيانات لتخطيط فكرتك. هذا النموذج تجريبي ويحفظ النتيجة على الشاشة فقط ولا يرسلها إلى الإنترنت.</p>
+  <form id="projectForm">
+   <div class="form-grid">
+    <label class="form-field">اسم اللعبة<input required name="gameName" placeholder="مثال: مغامرة الفضاء"></label>
+    <label class="form-field">نوع اللعبة<select name="genre"><option>مغامرات</option><option>ألغاز</option><option>سباق</option><option>تعليمية</option><option>منصات</option></select></label>
+    <label class="form-field">المحرك المقترح<select name="engine"><option>Unity</option><option>Unreal Engine</option><option>Godot</option><option>HTML / JavaScript</option></select></label>
+    <label class="form-field">الفئة المستهدفة<input name="audience" placeholder="مثال: جميع الأعمار"></label>
+    <label class="form-field full">وصف الفكرة<textarea required name="description" placeholder="اكتب ماذا يفعل اللاعب وما الهدف من اللعبة..."></textarea></label>
+   </div>
+   <button class="btn" type="submit">إنشاء ملخص الفكرة</button>
+   <div class="form-success" id="projectSuccess" aria-live="polite"></div>
+  </form>
+ </div>
+</div>
+<div class="modal" id="ideaModal" role="dialog" aria-modal="true" aria-labelledby="ideaTitle">
+ <div class="modal-box">
+  <button class="modal-close" data-close aria-label="إغلاق">✕</button>
+  <h2 id="ideaTitle">اقترح فكرة أو أرسل ملاحظة</h2>
+  <form id="ideaForm">
+   <label class="form-field">اسمك<input name="student" value="علي السيد الزناتي" required></label>
+   <label class="form-field">نوع الإضافة<select name="kind"><option>فكرة لعبة جديدة</option><option>قسم جديد للموقع</option><option>ملاحظة على التصميم</option></select></label>
+   <label class="form-field">التفاصيل<textarea name="details" required placeholder="اكتب اقتراحك هنا..."></textarea></label>
+   <button class="btn" type="submit">عرض الاقتراح</button>
+   <div class="form-success" id="ideaSuccess" aria-live="polite"></div>
+  </form>
+ </div>
+</div>
+
+<script>
+const originalGameCode = document.getElementById('gameCode').value;
+const projectModal = document.getElementById('projectModal');
+const ideaModal = document.getElementById('ideaModal');
+function showModal(modal){ modal.classList.add('show'); }
+function hideModal(modal){ modal.classList.remove('show'); }
+document.getElementById('openProjectForm').addEventListener('click',()=>showModal(projectModal));
+document.getElementById('openProjectForm2').addEventListener('click',()=>showModal(projectModal));
+document.getElementById('openIdeaForm').addEventListener('click',()=>showModal(ideaModal));
+document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>hideModal(button.closest('.modal'))));
+document.querySelectorAll('.modal').forEach(modal=>modal.addEventListener('click',event=>{if(event.target===modal)hideModal(modal)}));
+document.addEventListener('keydown',event=>{if(event.key==='Escape')document.querySelectorAll('.modal').forEach(hideModal)});
+document.getElementById('projectForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ const data=new FormData(event.currentTarget);
+ const output=`تم إعداد ملخص فكرتك: ${data.get('gameName')} — النوع: ${data.get('genre')} — المحرك: ${data.get('engine')}.`;
+ const success=document.getElementById('projectSuccess');
+ success.textContent=output+' يمكنك الآن البدء بكتابة نموذج أولي لها في مختبر البرمجة.';
+ success.style.display='block';
+});
+document.getElementById('ideaForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ const data=new FormData(event.currentTarget);
+ const success=document.getElementById('ideaSuccess');
+ success.textContent=`شكراً ${data.get('student')}! تم تسجيل اقتراحك على هذه الصفحة: ${data.get('details')}`;
+ success.style.display='block';
+});
+function runGame(){
+ const code=document.getElementById('gameCode').value;
+ document.getElementById('gamePreview').srcdoc=code;
+}
+document.getElementById('runGame').addEventListener('click',runGame);
+document.getElementById('resetGame').addEventListener('click',()=>{
+ document.getElementById('gameCode').value=originalGameCode;
+ runGame();
+});
+runGame();
+</script>
+
+<script>
+(function(){
+ const search=document.getElementById('gotySearch');
+ const year=document.getElementById('gotyYear');
+ if(!search||!year)return;
+ const cards=[...document.querySelectorAll('.goty-card')];
+ function filterGoty(){
+  const term=search.value.trim().toLowerCase();
+  const selected=year.value;
+  let shown=0;
+  cards.forEach(card=>{
+   const matchText=card.dataset.search.toLowerCase().includes(term)||card.innerText.toLowerCase().includes(term);
+   const matchYear=selected==='all'||card.dataset.year===selected;
+   card.hidden=!(matchText&&matchYear);
+   if(!card.hidden)shown++;
+  });
+  document.getElementById('gotyEmpty').style.display=shown?'none':'block';
+ }
+ search.addEventListener('input',filterGoty);
+ year.addEventListener('change',filterGoty);
+})();
+</script>
+
+
+<script>
+// بنك أسئلة GameForge: 8 أسئلة لكل مستوى
+(()=>{
+ const bank=[
+  {d:'easy',q:'ما الاسم الشائع للجهاز الذي نلعب عليه ألعاب الفيديو؟',a:['وحدة تحكم ألعاب','طابعة','ماسح ضوئي','راوتر'],c:0,e:'وحدة التحكم أو منصة الألعاب تُستخدم لتشغيل الألعاب.'},
+  {d:'easy',q:'أيّ من هذه لعبة بناء واستكشاف تعتمد على المكعبات؟',a:['Minecraft','Tetris','FIFA','Pac-Man'],c:0,e:'Minecraft تشتهر بعالمها المكوّن من المكعبات.'},
+  {d:'easy',q:'ما وظيفة زر Start في كثير من الألعاب؟',a:['بدء اللعب','إطفاء الشاشة','حذف اللعبة','تغيير لغة الجهاز'],c:0,e:'يبدأ جلسة اللعب أو المرحلة.'},
+  {d:'easy',q:'أيّ عنصر يتحكم به اللاعب عادةً داخل اللعبة؟',a:['الشخصية','كابل الكهرباء','المعالج مباشرة','مروحة الجهاز'],c:0,e:'الشخصية هي العنصر الذي يوجهه اللاعب.'},
+  {d:'easy',q:'ماذا تعني كلمة Multiplayer؟',a:['لعب جماعي أو متعدد اللاعبين','لاعب واحد فقط','بدون صوت','مرحلة تدريب'],c:0,e:'تعني مشاركة أكثر من لاعب في اللعبة.'},
+  {d:'easy',q:'أيّ من هذه يُعدّ نوعاً من الألعاب؟',a:['سباق السيارات','جدول البيانات','محرر الصور فقط','متصفح الملفات'],c:0,e:'ألعاب السباق نوع معروف من ألعاب الفيديو.'},
+  {d:'easy',q:'ما المقصود بمرحلة Tutorial؟',a:['مرحلة تعليمية','نهاية اللعبة','متجر اللعبة','شاشة الإعدادات فقط'],c:0,e:'تشرح للاعب أساسيات التحكم واللعب.'},
+  {d:'easy',q:'أيّ جهاز يُستخدم كثيراً للتحكم بالألعاب على الحاسوب؟',a:['لوحة المفاتيح والفأرة','آلة حاسبة','طابعة','ميكروفون فقط'],c:0,e:'لوحة المفاتيح والفأرة من أشهر وسائل التحكم.'},
+  {d:'medium',q:'أيّ محرك ألعاب معروف باستخدام لغة C#؟',a:['Unity','محرك المتصفح فقط','Notepad','Excel'],c:0,e:'تستخدم Unity لغة C# لبرمجة سلوك الألعاب.'},
+  {d:'medium',q:'ما المقصود بـ FPS في وصف أداء اللعبة؟',a:['عدد الإطارات في الثانية','حجم ملف الحفظ','سرعة الإنترنت فقط','عدد مراحل اللعبة'],c:0,e:'FPS اختصار Frames Per Second.'},
+  {d:'medium',q:'ما وظيفة Game Engine؟',a:['توفير أدوات لبناء وتشغيل الألعاب','تصميم معالجات الحاسوب','إدارة البريد الإلكتروني','ضغط الصور فقط'],c:0,e:'محرك الألعاب يجمع أدوات الرسوم والفيزياء والصوت وغيرها.'},
+  {d:'medium',q:'أيّ صيغة تُستخدم غالباً لنماذج ثلاثية الأبعاد؟',a:['.obj',' .mp3','.txt','.docx'],c:0,e:'OBJ صيغة شائعة لتبادل النماذج ثلاثية الأبعاد.'},
+  {d:'medium',q:'ما معنى NPC؟',a:['شخصية غير قابلة للتحكم من اللاعب','نقطة حفظ','نوع بطاقة رسومية','شبكة لعب خاصة'],c:0,e:'NPC تعني Non-Player Character.'},
+  {d:'medium',q:'ما دور نظام الفيزياء في اللعبة؟',a:['محاكاة الحركة والتصادم والجاذبية','تأليف الموسيقى فقط','ترجمة النصوص','حفظ كلمات المرور'],c:0,e:'نظام الفيزياء يجعل الحركة والتصادم أكثر واقعية.'},
+  {d:'medium',q:'أيّ لغة تُستخدم أساساً في برمجة ألعاب الويب التفاعلية؟',a:['JavaScript','SQL فقط','HTML وحده','XML فقط'],c:0,e:'JavaScript تضيف التفاعل والمنطق إلى ألعاب الويب.'},
+  {d:'medium',q:'ما المقصود بـ Save Point؟',a:['مكان لحفظ تقدم اللاعب','زر رفع الصوت','نوع من الأعداء','شاشة البداية'],c:0,e:'نقطة الحفظ تسمح بمتابعة اللعب من تقدم سابق.'},
+  {d:'hard',q:'في الرسوم ثلاثية الأبعاد، ماذا يعني مصطلح Polygon؟',a:['مضلع يبني سطح النموذج','ملف صوتي','مؤثر ضوئي فقط','نوع من وحدات التخزين'],c:0,e:'النماذج ثلاثية الأبعاد تتكون غالباً من أوجه متعددة الأضلاع.'},
+  {d:'hard',q:'ما وظيفة Shader في الرسوميات؟',a:['تحديد كيفية معالجة مظهر الأسطح والإضاءة','حفظ تقدم اللاعب','إدارة قوائم الأصدقاء','ضغط ملفات الصوت'],c:0,e:'Shaders تتحكم في معالجة الرسوم مثل اللون والإضاءة والمواد.'},
+  {d:'hard',q:'ماذا يصف مصطلح Procedural Generation؟',a:['إنشاء محتوى باستخدام خوارزميات','رسم كل عنصر يدوياً','تسجيل الصوت فقط','تشفير ملفات الحفظ'],c:0,e:'توليد المحتوى إجرائياً يعني إنتاجه آلياً وفق قواعد وخوارزميات.'},
+  {d:'hard',q:'ما المقصود بـ Latency في اللعب عبر الشبكة؟',a:['زمن التأخير في انتقال البيانات','دقة الشاشة','حجم الشخصية','عدد الألوان'],c:0,e:'الـ Latency هو الزمن بين إرسال البيانات ووصول الاستجابة.'},
+  {d:'hard',q:'ما فائدة Level of Detail (LOD)؟',a:['تقليل تفاصيل الأجسام البعيدة لتحسين الأداء','زيادة حجم الصوت','تغيير قصة اللعبة','حفظ كلمات المرور'],c:0,e:'تستخدم مستويات التفاصيل لتقليل عبء الرسم حسب بُعد الجسم.'},
+  {d:'hard',q:'ما المقصود بـ A* في تطوير الألعاب؟',a:['خوارزمية للبحث عن المسار','لغة تصميم أصوات','صيغة صور','محرك فيزياء'],c:0,e:'A* خوارزمية شائعة لإيجاد مسارات مناسبة للشخصيات.'},
+  {d:'hard',q:'ما وظيفة Delta Time في تحديث الحركة؟',a:['مراعاة الزمن بين الإطارات','تحديد لون الخلفية','تغيير دقة الصوت','حساب مساحة القرص'],c:0,e:'يساعد Delta Time على جعل الحركة متقاربة السرعة باختلاف معدل الإطارات.'},
+  {d:'hard',q:'ما معنى Occlusion Culling؟',a:['تجنب رسم الأجسام غير المرئية خلف أشياء أخرى','زيادة عدد الشخصيات','ضغط ملفات النصوص','تسجيل حركة اللاعب'],c:0,e:'تُستخدم لتوفير الأداء بعدم رسم ما لا يظهر للكاميرا.'}
+ ];
+ const $=id=>document.getElementById(id); let questions=[],index=0,score=0,locked=false;
+ const labels={easy:'سهل',medium:'متوسط',hard:'صعب'};
+ function shuffle(arr){return [...arr].sort(()=>Math.random()-.5)}
+ function start(){const level=$('difficulty').value;questions=shuffle(bank.filter(x=>level==='all'||x.d===level));index=0;score=0;$('quizScore').textContent=score;render()}
+ function render(){locked=false;const q=questions[index];if(!q)return;$('questionCount').textContent=`السؤال ${index+1} من ${questions.length} · ${labels[q.d]}`;$('quizProgress').style.width=`${index/questions.length*100}%`;$('questionText').textContent=q.q;$('quizFeedback').textContent='';$('quizAnswers').innerHTML='';$('nextQuestion').disabled=true;$('nextQuestion').textContent=index===questions.length-1?'عرض النتيجة':'السؤال التالي ←';
+  q.a.forEach((answer,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=answer;b.addEventListener('click',()=>choose(i));$('quizAnswers').appendChild(b)});
+ }
+ function choose(choice){if(locked)return;locked=true;const q=questions[index];const buttons=[...$('quizAnswers').children];buttons.forEach((b,i)=>{b.disabled=true;if(i===q.c)b.style.borderColor='var(--cyan)';else if(i===choice)b.style.borderColor='#ff718e'});if(choice===q.c){score++;$('quizScore').textContent=score;$('quizFeedback').textContent='إجابة صحيحة! أحسنت. '+q.e}else{$('quizFeedback').textContent='ليست الإجابة الصحيحة. '+q.e}$('nextQuestion').disabled=false;$('quizProgress').style.width=`${(index+1)/questions.length*100}%`}
+ function next(){if(!questions.length)return;if(!locked)return;if(index<questions.length-1){index++;render()}else{$('questionText').textContent=`انتهى التحدي! نتيجتك ${score} من ${questions.length}.`;$('quizAnswers').innerHTML='';$('quizFeedback').textContent=score===questions.length?'ممتاز! حصلت على العلامة الكاملة 🏆':score>=questions.length*.7?'أداء رائع! واصل التقدم.':'بداية جيدة، جرّب مرة أخرى لتحسين نتيجتك.';$('questionCount').textContent='اكتمل التحدي';$('quizProgress').style.width='100%';$('nextQuestion').disabled=true;$('nextQuestion').textContent='انتهى التحدي'}}
+ $('startQuiz').addEventListener('click',start);$('restartQuiz').addEventListener('click',start);$('nextQuestion').addEventListener('click',next);
+})();
+// لعبة التقاط النجمة: 20 ثانية
+(()=>{
+ const $=id=>document.getElementById(id);let time=20,score=0,timer=null,running=false,best=0;
+ try{best=Number(localStorage.getItem('gfStarBest')||0)}catch(e){}$('arcadeBest').textContent=best;
+ function move(){const area=$('arcadeArea'),target=$('starTarget');const maxX=Math.max(0,area.clientWidth-target.offsetWidth-12),maxY=Math.max(0,area.clientHeight-target.offsetHeight-12);target.style.left=(8+Math.random()*maxX)+'px';target.style.top=(8+Math.random()*maxY)+'px'}
+ function finish(){running=false;clearInterval(timer);$('starTarget').style.display='none';$('arcadeMessage').style.display='grid';$('arcadeMessage').innerHTML=`<div><strong>انتهى الوقت! 🎉</strong><span>جمعت ${score} نجمة. ${score>=15?'ردود فعل ممتازة!':'حاول مرة أخرى وحسّن نتيجتك.'}</span></div>`;$('arcadeStart').textContent='العب مرة أخرى';if(score>best){best=score;$('arcadeBest').textContent=best;try{localStorage.setItem('gfStarBest',String(best))}catch(e){}}}
+ function start(){clearInterval(timer);time=20;score=0;running=true;$('arcadeTime').textContent=time;$('arcadeScore').textContent=score;$('arcadeMessage').style.display='none';$('starTarget').style.display='grid';$('arcadeStart').textContent='اللعب جارٍ...';move();timer=setInterval(()=>{time--;$('arcadeTime').textContent=time;if(time<=0)finish()},1000)}
+ $('starTarget').addEventListener('click',()=>{if(!running)return;score++;$('arcadeScore').textContent=score;move()});$('arcadeStart').addEventListener('click',()=>{if(!running)start()});$('arcadeReset').addEventListener('click',()=>{clearInterval(timer);running=false;time=20;score=0;$('arcadeTime').textContent=time;$('arcadeScore').textContent=score;$('starTarget').style.display='none';$('arcadeMessage').style.display='grid';$('arcadeMessage').innerHTML='<div><strong>جاهز للتحدي؟ ⭐</strong><span>اضغط ابدأ عندما تكون مستعداً.</span></div>';$('arcadeStart').textContent='ابدأ اللعب'});
+})();
+</script>
+
+</body>
+</html></textarea>
+  </div>
+  <div>
+   <div class="editor-head" style="border-radius:14px 14px 0 0"><strong>معاينة اللعبة</strong><span>Live Preview</span></div>
+   <div class="preview-wrap"><iframe class="preview-frame" id="gamePreview" title="معاينة اللعبة" sandbox="allow-scripts"></iframe></div>
+   <div class="actions"><button class="btn" id="runGame">▶ تشغيل الكود</button><button class="btn secondary" id="resetGame">إعادة المثال</button></div>
+   <p class="form-note">ملاحظة: هذا مختبر تجريبي لتعلّم HTML وCSS وJavaScript داخل الصفحة. احفظ نسخة من كودك في ملف مستقل حتى لا تفقد عملك.</p>
+  </div>
+ </div>
+</section>
+<section class="container" id="project-info">
+ <div class="project-credit">
+  <h2>إعداد الطالب</h2>
+  <p><strong>علي السيد الزناتي</strong></p>
+  <p>بإشراف الدكتورة <strong>هاجر</strong></p>
+  <p class="form-note">مشروع تعليمي بعنوان: برمجة الألعاب وتطويرها</p>
+  <button class="btn" id="openProjectForm2">إضافة فكرة أو ملاحظة للمشروع</button>
+ </div>
+</section>
+
+<section class="container" id="quiz">
+ <div class="section-head"><div><h2>تحدّي معلومات الألعاب 🧠</h2><p>24 سؤالاً متنوعاً في عالم الألعاب والتطوير، اختر مستوى الصعوبة واختبر نفسك.</p></div><span class="tag">24 سؤالاً</span></div>
+ <div class="quiz-panel">
+  <div class="quiz-tools"><label for="difficulty">مستوى الصعوبة:</label><select id="difficulty"><option value="easy">سهل</option><option value="medium" selected>متوسط</option><option value="hard">صعب</option><option value="all">مختلط</option></select><button class="btn" id="startQuiz">ابدأ التحدي</button></div>
+  <div class="quiz-meta"><span id="questionCount">اختر المستوى ثم ابدأ</span><span>النقاط: <b id="quizScore">0</b></span></div>
+  <div class="quiz-progress"><span id="quizProgress"></span></div>
+  <h3 class="quiz-question" id="questionText">هل أنت مستعد؟ اضغط «ابدأ التحدي» لتظهر الأسئلة.</h3>
+  <div class="answers" id="quizAnswers"></div>
+  <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+  <div class="quiz-actions"><button class="btn" id="nextQuestion" disabled>السؤال التالي ←</button><button class="btn secondary" id="restartQuiz">إعادة التحدي</button></div>
+ </div>
+</section>
+<section class="container" id="mini-game">
+ <div class="section-head"><div><h2>استراحة GameForge 🎯</h2><p>لعبة مصغّرة من تصميمنا: التقط النجمة بأسرع ما تستطيع خلال 20 ثانية!</p></div><span class="tag">لعبة تفاعلية</span></div>
+ <div class="mini-wrap">
+  <div class="arcade-stats"><span>الوقت: <b id="arcadeTime">20</b> ثانية</span><span>النقاط: <b id="arcadeScore">0</b></span><span>أفضل نتيجة: <b id="arcadeBest">0</b></span></div>
+  <div class="arcade" id="arcadeArea"><div class="arcade-message" id="arcadeMessage"><div><strong>هل تستطيع التقاط  النجمة؟ ⭐</strong><span>اضغط ابدأ، ثم المس النجمة كلما ظهرت في مكان جديد.</span></div></div><button class="target" id="starTarget" aria-label="التقط النجمة">★</button></div>
+  <div class="quiz-actions"><button class="btn" id="arcadeStart">ابدأ اللعب</button><button class="btn secondary" id="arcadeReset">إعادة ضبط</button></div>
+  <p class="form-note">اللعبة تعمل داخل المتصفح ولا تحتاج إلى اتصال بالإنترنت بعد تحميل الصفحة.</p>
+ </div>
+</section>
+<section class="container"><div class="cta"><div><h2>كل لعبة عظيمة بدأت بفكرة صغيرة!</h2><p>خطّط لفكرتك، تعلّم الأدوات، ولا تتوقف عن التجربة.</p></div><a class="btn" href="#home">العودة إلى الأعلى ↑</a></div></section>
+</main>
+<footer><div class="container"><strong>GameForge</strong> — الموقع الرسمي للمشروع<br><strong>© 2026 𝐈 𝐕 𝐀 𝐑 章</strong> — جميع الحقوق محفوظة. يُمنع نسخ محتوى الموقع أو إعادة نشره دون إذن.<br>صُمّم هذا المشروع لأغراض تعليمية.<br>روابط مفيدة: <a href="https://developer.mozilla.org/" target="_blank" rel="noopener">MDN Web Docs</a> · <a href="https://www.w3schools.com/" target="_blank" rel="noopener">W3Schools</a></div></footer>
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const nav=document.getElementById('mainNav');
+menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.getElementById('themeBtn').addEventListener('click',()=>{
+ document.body.classList.toggle('light');
+ document.getElementById('themeBtn').textContent=document.body.classList.contains('light')?'🌙':'☀️';
+});
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+ const text=document.getElementById('codeText').innerText;
+ try{await navigator.clipboard.writeText(text);document.getElementById('copyBtn').textContent='تم النسخ ✓';}
+ catch(e){document.getElementById('copyBtn').textContent='حدّد الكود وانسخه';}
+});
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ const filter=btn.dataset.filter;
+ document.querySelectorAll('.project-card').forEach(card=>{
+  card.hidden=filter!=='all'&&card.dataset.level!==filter;
+ });
+}));
+document.querySelectorAll('.answer').forEach(btn=>btn.addEventListener('click',()=>{
+ const result=document.getElementById('quiz-result');
+ document.querySelectorAll('.answer').forEach(b=>b.style.borderColor='');
+ if(btn.dataset.correct==='true'){result.textContent='إجابة صحيحة! أحسنت، Unity من محركات تطوير الألعاب.';btn.style.borderColor='var(--cyan)';}
+ else{result.textContent='ليست الإجابة الصحيحة. حاول مرة أخرى!';btn.style.borderColor='#ff6b8a';}
+}));
+</script>
+
+<div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-box">
+  <button class="modal-close" data-close aria-label="إغلاق">✕</button>
+  <h2 id="modalTitle">نموذج مشروع لعبة جديدة</h2>
+  <p class="form-note">املأ البيانات لتخطيط فكرتك. هذا النموذج تجريبي ويحفظ النتيجة على الشاشة فقط ولا يرسلها إلى الإنترنت.</p>
+  <form id="projectForm">
+   <div class="form-grid">
+    <label class="form-field">اسم اللعبة<input required name="gameName" placeholder="مثال: مغامرة الفضاء"></label>
+    <label class="form-field">نوع اللعبة<select name="genre"><option>مغامرات</option><option>ألغاز</option><option>سباق</option><option>تعليمية</option><option>منصات</option></select></label>
+    <label class="form-field">المحرك المقترح<select name="engine"><option>Unity</option><option>Unreal Engine</option><option>Godot</option><option>HTML / JavaScript</option></select></label>
+    <label class="form-field">الفئة المستهدفة<input name="audience" placeholder="مثال: جميع الأعمار"></label>
+    <label class="form-field full">وصف الفكرة<textarea required name="description" placeholder="اكتب ماذا يفعل اللاعب وما الهدف من اللعبة..."></textarea></label>
+   </div>
+   <button class="btn" type="submit">إنشاء ملخص الفكرة</button>
+   <div class="form-success" id="projectSuccess" aria-live="polite"></div>
+  </form>
+ </div>
+</div>
+<div class="modal" id="ideaModal" role="dialog" aria-modal="true" aria-labelledby="ideaTitle">
+ <div class="modal-box">
+  <button class="modal-close" data-close aria-label="إغلاق">✕</button>
+  <h2 id="ideaTitle">اقترح فكرة أو أرسل ملاحظة</h2>
+  <form id="ideaForm">
+   <label class="form-field">اسمك<input name="student" value="علي السيد الزناتي" required></label>
+   <label class="form-field">نوع الإضافة<select name="kind"><option>فكرة لعبة جديدة</option><option>قسم جديد للموقع</option><option>ملاحظة على التصميم</option></select></label>
+   <label class="form-field">التفاصيل<textarea name="details" required placeholder="اكتب اقتراحك هنا..."></textarea></label>
+   <button class="btn" type="submit">عرض الاقتراح</button>
+   <div class="form-success" id="ideaSuccess" aria-live="polite"></div>
+  </form>
+ </div>
+</div>
+
+<script>
+const originalGameCode = document.getElementById('gameCode').value;
+const projectModal = document.getElementById('projectModal');
+const ideaModal = document.getElementById('ideaModal');
+function showModal(modal){ modal.classList.add('show'); }
+function hideModal(modal){ modal.classList.remove('show'); }
+document.getElementById('openProjectForm').addEventListener('click',()=>showModal(projectModal));
+document.getElementById('openProjectForm2').addEventListener('click',()=>showModal(projectModal));
+document.getElementById('openIdeaForm').addEventListener('click',()=>showModal(ideaModal));
+document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>hideModal(button.closest('.modal'))));
+document.querySelectorAll('.modal').forEach(modal=>modal.addEventListener('click',event=>{if(event.target===modal)hideModal(modal)}));
+document.addEventListener('keydown',event=>{if(event.key==='Escape')document.querySelectorAll('.modal').forEach(hideModal)});
+document.getElementById('projectForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ const data=new FormData(event.currentTarget);
+ const output=`تم إعداد ملخص فكرتك: ${data.get('gameName')} — النوع: ${data.get('genre')} — المحرك: ${data.get('engine')}.`;
+ const success=document.getElementById('projectSuccess');
+ success.textContent=output+' يمكنك الآن البدء بكتابة نموذج أولي لها في مختبر البرمجة.';
+ success.style.display='block';
+});
+document.getElementById('ideaForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ const data=new FormData(event.currentTarget);
+ const success=document.getElementById('ideaSuccess');
+ success.textContent=`شكراً ${data.get('student')}! تم تسجيل اقتراحك على هذه الصفحة: ${data.get('details')}`;
+ success.style.display='block';
+});
+function runGame(){
+ const code=document.getElementById('gameCode').value;
+ document.getElementById('gamePreview').srcdoc=code;
+}
+document.getElementById('runGame').addEventListener('click',runGame);
+document.getElementById('resetGame').addEventListener('click',()=>{
+ document.getElementById('gameCode').value=originalGameCode;
+ runGame();
+});
+runGame();
+</script>
+
+<script>
+(function(){
+ const search=document.getElementById('gotySearch');
+ const year=document.getElementById('gotyYear');
+ if(!search||!year)return;
+ const cards=[...document.querySelectorAll('.goty-card')];
+ function filterGoty(){
+  const term=search.value.trim().toLowerCase();
+  const selected=year.value;
+  let shown=0;
+  cards.forEach(card=>{
+   const matchText=card.dataset.search.toLowerCase().includes(term)||card.innerText.toLowerCase().includes(term);
+   const matchYear=selected==='all'||card.dataset.year===selected;
+   card.hidden=!(matchText&&matchYear);
+   if(!card.hidden)shown++;
+  });
+  document.getElementById('gotyEmpty').style.display=shown?'none':'block';
+ }
+ search.addEventListener('input',filterGoty);
+ year.addEventListener('change',filterGoty);
+})();
+</script>
+
+
+<script>
+// بنك أسئلة GameForge: 8 أسئلة لكل مستوى
+(()=>{
+ const bank=[
+  {d:'easy',q:'ما الاسم الشائع للجهاز الذي نلعب عليه ألعاب الفيديو؟',a:['وحدة تحكم ألعاب','طابعة','ماسح ضوئي','راوتر'],c:0,e:'وحدة التحكم أو منصة الألعاب تُستخدم لتشغيل الألعاب.'},
+  {d:'easy',q:'أيّ من هذه لعبة بناء واستكشاف تعتمد على المكعبات؟',a:['Minecraft','Tetris','FIFA','Pac-Man'],c:0,e:'Minecraft تشتهر بعالمها المكوّن من المكعبات.'},
+  {d:'easy',q:'ما وظيفة زر Start في كثير من الألعاب؟',a:['بدء اللعب','إطفاء الشاشة','حذف اللعبة','تغيير لغة الجهاز'],c:0,e:'يبدأ جلسة اللعب أو المرحلة.'},
+  {d:'easy',q:'أيّ عنصر يتحكم به اللاعب عادةً داخل اللعبة؟',a:['الشخصية','كابل الكهرباء','المعالج مباشرة','مروحة الجهاز'],c:0,e:'الشخصية هي العنصر الذي يوجهه اللاعب.'},
+  {d:'easy',q:'ماذا تعني كلمة Multiplayer؟',a:['لعب جماعي أو متعدد اللاعبين','لاعب واحد فقط','بدون صوت','مرحلة تدريب'],c:0,e:'تعني مشاركة أكثر من لاعب في اللعبة.'},
+  {d:'easy',q:'أيّ من هذه يُعدّ نوعاً من الألعاب؟',a:['سباق السيارات','جدول البيانات','محرر الصور فقط','متصفح الملفات'],c:0,e:'ألعاب السباق نوع معروف من ألعاب الفيديو.'},
+  {d:'easy',q:'ما المقصود بمرحلة Tutorial؟',a:['مرحلة تعليمية','نهاية اللعبة','متجر اللعبة','شاشة الإعدادات فقط'],c:0,e:'تشرح للاعب أساسيات التحكم واللعب.'},
+  {d:'easy',q:'أيّ جهاز يُستخدم كثيراً للتحكم بالألعاب على الحاسوب؟',a:['لوحة المفاتيح والفأرة','آلة حاسبة','طابعة','ميكروفون فقط'],c:0,e:'لوحة المفاتيح والفأرة من أشهر وسائل التحكم.'},
+  {d:'medium',q:'أيّ محرك ألعاب معروف باستخدام لغة C#؟',a:['Unity','محرك المتصفح فقط','Notepad','Excel'],c:0,e:'تستخدم Unity لغة C# لبرمجة سلوك الألعاب.'},
+  {d:'medium',q:'ما المقصود بـ FPS في وصف أداء اللعبة؟',a:['عدد الإطارات في الثانية','حجم ملف الحفظ','سرعة الإنترنت فقط','عدد مراحل اللعبة'],c:0,e:'FPS اختصار Frames Per Second.'},
+  {d:'medium',q:'ما وظيفة Game Engine؟',a:['توفير أدوات لبناء وتشغيل الألعاب','تصميم معالجات الحاسوب','إدارة البريد الإلكتروني','ضغط الصور فقط'],c:0,e:'محرك الألعاب يجمع أدوات الرسوم والفيزياء والصوت وغيرها.'},
+  {d:'medium',q:'أيّ صيغة تُستخدم غالباً لنماذج ثلاثية الأبعاد؟',a:['.obj',' .mp3','.txt','.docx'],c:0,e:'OBJ صيغة شائعة لتبادل النماذج ثلاثية الأبعاد.'},
+  {d:'medium',q:'ما معنى NPC؟',a:['شخصية غير قابلة للتحكم من اللاعب','نقطة حفظ','نوع بطاقة رسومية','شبكة لعب خاصة'],c:0,e:'NPC تعني Non-Player Character.'},
+  {d:'medium',q:'ما دور نظام الفيزياء في اللعبة؟',a:['محاكاة الحركة والتصادم والجاذبية','تأليف الموسيقى فقط','ترجمة النصوص','حفظ كلمات المرور'],c:0,e:'نظام الفيزياء يجعل الحركة والتصادم أكثر واقعية.'},
+  {d:'medium',q:'أيّ لغة تُستخدم أساساً في برمجة ألعاب الويب التفاعلية؟',a:['JavaScript','SQL فقط','HTML وحده','XML فقط'],c:0,e:'JavaScript تضيف التفاعل والمنطق إلى ألعاب الويب.'},
+  {d:'medium',q:'ما المقصود بـ Save Point؟',a:['مكان لحفظ تقدم اللاعب','زر رفع الصوت','نوع من الأعداء','شاشة البداية'],c:0,e:'نقطة الحفظ تسمح بمتابعة اللعب من تقدم سابق.'},
+  {d:'hard',q:'في الرسوم ثلاثية الأبعاد، ماذا يعني مصطلح Polygon؟',a:['مضلع يبني سطح النموذج','ملف صوتي','مؤثر ضوئي فقط','نوع من وحدات التخزين'],c:0,e:'النماذج ثلاثية الأبعاد تتكون غالباً من أوجه متعددة الأضلاع.'},
+  {d:'hard',q:'ما وظيفة Shader في الرسوميات؟',a:['تحديد كيفية معالجة مظهر الأسطح والإضاءة','حفظ تقدم اللاعب','إدارة قوائم الأصدقاء','ضغط ملفات الصوت'],c:0,e:'Shaders تتحكم في معالجة الرسوم مثل اللون والإضاءة والمواد.'},
+  {d:'hard',q:'ماذا يصف مصطلح Procedural Generation؟',a:['إنشاء محتوى باستخدام خوارزميات','رسم كل عنصر يدوياً','تسجيل الصوت فقط','تشفير ملفات الحفظ'],c:0,e:'توليد المحتوى إجرائياً يعني إنتاجه آلياً وفق قواعد وخوارزميات.'},
+  {d:'hard',q:'ما المقصود بـ Latency في اللعب عبر الشبكة؟',a:['زمن التأخير في انتقال البيانات','دقة الشاشة','حجم الشخصية','عدد الألوان'],c:0,e:'الـ Latency هو الزمن بين إرسال البيانات ووصول الاستجابة.'},
+  {d:'hard',q:'ما فائدة Level of Detail (LOD)؟',a:['تقليل تفاصيل الأجسام البعيدة لتحسين الأداء','زيادة حجم الصوت','تغيير قصة اللعبة','حفظ كلمات المرور'],c:0,e:'تستخدم مستويات التفاصيل لتقليل عبء الرسم حسب بُعد الجسم.'},
+  {d:'hard',q:'ما المقصود بـ A* في تطوير الألعاب؟',a:['خوارزمية للبحث عن المسار','لغة تصميم أصوات','صيغة صور','محرك فيزياء'],c:0,e:'A* خوارزمية شائعة لإيجاد مسارات مناسبة للشخصيات.'},
+  {d:'hard',q:'ما وظيفة Delta Time في تحديث الحركة؟',a:['مراعاة الزمن بين الإطارات','تحديد لون الخلفية','تغيير دقة الصوت','حساب مساحة القرص'],c:0,e:'يساعد Delta Time على جعل الحركة متقاربة السرعة باختلاف معدل الإطارات.'},
+  {d:'hard',q:'ما معنى Occlusion Culling؟',a:['تجنب رسم الأجسام غير المرئية خلف أشياء أخرى','زيادة عدد الشخصيات','ضغط ملفات النصوص','تسجيل حركة اللاعب'],c:0,e:'تُستخدم لتوفير الأداء بعدم رسم ما لا يظهر للكاميرا.'}
+ ];
+ const $=id=>document.getElementById(id); let questions=[],index=0,score=0,locked=false;
+ const labels={easy:'سهل',medium:'متوسط',hard:'صعب'};
+ function shuffle(arr){return [...arr].sort(()=>Math.random()-.5)}
+ function start(){const level=$('difficulty').value;questions=shuffle(bank.filter(x=>level==='all'||x.d===level));index=0;score=0;$('quizScore').textContent=score;render()}
+ function render(){locked=false;const q=questions[index];if(!q)return;$('questionCount').textContent=`السؤال ${index+1} من ${questions.length} · ${labels[q.d]}`;$('quizProgress').style.width=`${index/questions.length*100}%`;$('questionText').textContent=q.q;$('quizFeedback').textContent='';$('quizAnswers').innerHTML='';$('nextQuestion').disabled=true;$('nextQuestion').textContent=index===questions.length-1?'عرض النتيجة':'السؤال التالي ←';
+  q.a.forEach((answer,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=answer;b.addEventListener('click',()=>choose(i));$('quizAnswers').appendChild(b)});
+ }
+ function choose(choice){if(locked)return;locked=true;const q=questions[index];const buttons=[...$('quizAnswers').children];buttons.forEach((b,i)=>{b.disabled=true;if(i===q.c)b.style.borderColor='var(--cyan)';else if(i===choice)b.style.borderColor='#ff718e'});if(choice===q.c){score++;$('quizScore').textContent=score;$('quizFeedback').textContent='إجابة صحيحة! أحسنت. '+q.e}else{$('quizFeedback').textContent='ليست الإجابة الصحيحة. '+q.e}$('nextQuestion').disabled=false;$('quizProgress').style.width=`${(index+1)/questions.length*100}%`}
+ function next(){if(!questions.length)return;if(!locked)return;if(index<questions.length-1){index++;render()}else{$('questionText').textContent=`انتهى التحدي! نتيجتك ${score} من ${questions.length}.`;$('quizAnswers').innerHTML='';$('quizFeedback').textContent=score===questions.length?'ممتاز! حصلت على العلامة الكاملة 🏆':score>=questions.length*.7?'أداء رائع! واصل التقدم.':'بداية جيدة، جرّب مرة أخرى لتحسين نتيجتك.';$('questionCount').textContent='اكتمل التحدي';$('quizProgress').style.width='100%';$('nextQuestion').disabled=true;$('nextQuestion').textContent='انتهى التحدي'}}
+ $('startQuiz').addEventListener('click',start);$('restartQuiz').addEventListener('click',start);$('nextQuestion').addEventListener('click',next);
+})();
+// لعبة التقاط النجمة: 20 ثانية
+(()=>{
+ const $=id=>document.getElementById(id);let time=20,score=0,timer=null,running=false,best=0;
+ try{best=Number(localStorage.getItem('gfStarBest')||0)}catch(e){}$('arcadeBest').textContent=best;
+ function move(){const area=$('arcadeArea'),target=$('starTarget');const maxX=Math.max(0,area.clientWidth-target.offsetWidth-12),maxY=Math.max(0,area.clientHeight-target.offsetHeight-12);target.style.left=(8+Math.random()*maxX)+'px';target.style.top=(8+Math.random()*maxY)+'px'}
+ function finish(){running=false;clearInterval(timer);$('starTarget').style.display='none';$('arcadeMessage').style.display='grid';$('arcadeMessage').innerHTML=`<div><strong>انتهى الوقت! 🎉</strong><span>جمعت ${score} نجمة. ${score>=15?'ردود فعل ممتازة!':'حاول مرة أخرى وحسّن نتيجتك.'}</span></div>`;$('arcadeStart').textContent='العب مرة أخرى';if(score>best){best=score;$('arcadeBest').textContent=best;try{localStorage.setItem('gfStarBest',String(best))}catch(e){}}}
+ function start(){clearInterval(timer);time=20;score=0;running=true;$('arcadeTime').textContent=time;$('arcadeScore').textContent=score;$('arcadeMessage').style.display='none';$('starTarget').style.display='grid';$('arcadeStart').textContent='اللعب جارٍ...';move();timer=setInterval(()=>{time--;$('arcadeTime').textContent=time;if(time<=0)finish()},1000)}
+ $('starTarget').addEventListener('click',()=>{if(!running)return;score++;$('arcadeScore').textContent=score;move()});$('arcadeStart').addEventListener('click',()=>{if(!running)start()});$('arcadeReset').addEventListener('click',()=>{clearInterval(timer);running=false;time=20;score=0;$('arcadeTime').textContent=time;$('arcadeScore').textContent=score;$('starTarget').style.display='none';$('arcadeMessage').style.display='grid';$('arcadeMessage').innerHTML='<div><strong>جاهز للتحدي؟ ⭐</strong><span>اضغط ابدأ عندما تكون مستعداً.</span></div>';$('arcadeStart').textContent='ابدأ اللعب'});
+})();
+</script>
+
+</body>
+</html>
